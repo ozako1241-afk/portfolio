@@ -1,0 +1,598 @@
+/* ABOUTページ専用CSS：共通のstyle.cssは変更しません */
+.about-page {
+    overflow: hidden;
+}
+
+.about-inner {
+    width: min(1080px, 86%);
+    margin: 0 auto;
+}
+
+.about-profile,
+.about-design {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(42px, 7vw, 90px);
+    padding: 76px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+/* ABOUT MEの下の線だけ消す */
+.about-profile {
+    border-bottom: none;
+}
+
+/* ABOUT MEの下の線だけ消す */
+.about-page .about-profile {
+    border-bottom: none !important;
+}
+
+.about-copy {
+    max-width: 490px;
+}
+
+.about-kicker {
+    margin: 0 0 10px;
+    color: #a18c75;
+    font: 13px var(--serif);
+    letter-spacing: 0.2em;
+}
+
+.about-copy h1,
+.about-copy h2,
+.about-section-heading h2 {
+    margin: 0 0 24px;
+    color: var(--brown);
+    font: 500 clamp(23px, 2.8vw, 31px)/1.5 var(--japanese-serif);
+    letter-spacing: 0.1em;
+}
+
+.about-copy p:not(.about-kicker) {
+    margin: 0 0 17px;
+    color: #75695e;
+    font-size: 13px;
+    line-height: 2.35;
+}
+
+.about-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.about-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.about-visual-profile img {
+    max-width: 500px;
+}
+
+.about-visual-design img {
+    max-width: 540px;
+}
+
+.about-works {
+    padding: 76px 0 84px;
+}
+
+.about-section-heading {
+    margin-bottom: 38px;
+    text-align: center;
+}
+
+.about-section-heading h2 {
+    margin-bottom: 10px;
+}
+
+.about-section-heading>p:last-child {
+    margin: 0;
+    color: #8b7e70;
+    font-size: 12px;
+}
+
+.about-works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 34px;
+}
+
+.about-work-card {
+    display: block;
+    min-width: 0;
+    text-align: center;
+}
+
+.about-work-image {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #eee7dc;
+}
+
+.about-work-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.about-work-card[href]:hover .about-work-image img {
+    transform: scale(1.04);
+}
+
+.about-work-card>span {
+    display: block;
+    margin-top: 13px;
+    color: #a18c75;
+    font: 11px var(--serif);
+    letter-spacing: 0.14em;
+}
+
+.about-work-placeholder .about-work-image {
+    border: 1px solid #e3d7c8;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, .28), transparent 55%),
+        #eee7dc;
+}
+
+.about-work-placeholder .about-work-image span {
+    color: #a18c75;
+    font: 12px var(--serif);
+    letter-spacing: 0.16em;
+}
+
+.about-back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #c7b7a5;
+    border-radius: 50%;
+    background: rgba(247, 244, 237, 0.92);
+    color: var(--brown);
+    font-size: 22px;
+    transition: background 0.25s, color 0.25s;
+}
+
+.about-back-to-top:hover {
+    background: var(--brown);
+    color: #fff;
+}
+
+@media (max-width: 760px) {
+    .about-inner {
+        width: 88%;
+    }
+
+    .about-profile,
+    .about-design {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 54px 0;
+    }
+
+    .about-profile .about-copy {
+        order: 1;
+    }
+
+    .about-profile .about-visual {
+        order: 2;
+    }
+
+    /* スマホ：文章を先、画像を後にする */
+    .about-design .about-copy {
+        order: 1;
+    }
+
+    .about-design .about-visual {
+        order: 2;
+    }
+
+    .about-copy {
+        max-width: none;
+    }
+
+    .about-copy h1,
+    .about-copy h2 {
+        margin-bottom: 17px;
+        font-size: 21px;
+    }
+
+    /* The Heart of My Design を中央寄せ */
+    .about-design .about-copy h2 {
+        text-align: center;
+    }
+
+    /* My favorite thing を中央寄せ・文字サイズ統一 */
+    .about-section-heading h2 {
+        text-align: center;
+        font-size: 21px;
+    }
+
+    .about-copy p:not(.about-kicker) {
+        font-size: 12px;
+        line-height: 2.2;
+    }
+
+    /* スマホ：親子イラスト */
+    .about-visual-profile img {
+        display: block;
+        width: min(82%, 380px);
+        margin: 0 auto;
+    }
+
+    /* スマホ：デザイン学習イラスト */
+    .about-visual-design img {
+        display: block;
+        width: min(82%, 380px);
+        margin: 0 auto;
+    }
+
+    .about-works {
+        padding: 56px 0 64px;
+    }
+
+    .about-works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+    }
+
+    .about-back-to-top {
+        right: 14px;
+        bottom: 14px;
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (max-width: 420px) {
+    .about-works-grid {
+        gap: 20px 12px;
+    }
+
+    .about-work-placeholder .about-work-image span {
+        font-size: 10px;
+    }
+}
+
+/* ABOUT ME ロゴの配置 */
+.about-copy>img {
+    display: block;
+    width: 160px;
+    height: auto;
+    margin: 0 auto 28px;
+}
+
+.about-skills-image {
+    width: 85%;
+    max-width: 900px;
+    margin: 45px auto 0;
+    padding-bottom: 45px;
+    border-bottom: 1px solid var(--line);
+}
+
+/* 学習中スキル */
+.about-skills-image img {
+    width: min(100%, 500px);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ABOUTロゴを中央配置 */
+.about-page>img {
+    display: block;
+    width: 150px;
+    height: auto;
+    margin: 50px auto 50px;
+}
+
+/* =================================
+   My Favorite Things
+================================= */
+
+.about-works {
+    padding-bottom: 100px;
+}
+
+.about-works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto 0;
+}
+
+.about-work-card {
+    display: block;
+    min-width: 0;
+    text-align: center;
+    text-decoration: none;
+    color: var(--brown);
+}
+
+.about-work-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--cream);
+    border: 1px solid var(--line);
+}
+
+.about-work-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.about-work-card span {
+    display: block;
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+}
+
+/* マウスを乗せたとき */
+.about-work-card:hover .about-work-image img {
+    transform: scale(1.04);
+}
+
+/* タブレット */
+@media (max-width: 900px) {
+    .about-works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+    .about-works {
+        padding-bottom: 65px;
+    }
+
+    .about-works-grid {
+        gap: 20px 14px;
+        margin-top: 30px;
+    }
+
+    .about-work-card span {
+        font-size: 10px;
+        margin-top: 8px;
+    }
+}
+
+/* コーヒーとケーキの画像 */
+.about-work-card:nth-child(4) .about-work-image img {
+    transform: scale(1.28);
+}
+
+.about-work-card:nth-child(4):hover .about-work-image img {
+    transform: scale(1.32);
+}
+
+/* ABOUTとABOUT MEの区切り線 */
+.about-divider {
+    width: 86%;
+    max-width: 900px;
+    height: 1px;
+    background: #d8d1c5;
+    margin: 35px auto 40px;
+}
+
+/* ABOUTページ下部：HOMEと同じナビゲーション */
+.about-bottom-arrow {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    margin: 70px auto 45px;
+    border: 1px solid #c7b7a5;
+    border-radius: 50%;
+    color: var(--brown);
+    font-size: 28px;
+}
+
+.about-footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 86%;
+    max-width: 450px;
+    margin: 0 auto;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+}
+
+.about-footer-nav a {
+    display: grid;
+    place-items: center;
+    min-height: 72px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--brown);
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+}
+
+/* =================================
+   ABOUT FOOTER
+   HOMEデザインに統一
+================================= */
+
+@media screen and (max-width: 650px) {
+
+    /* トップへ戻る矢印 */
+    .about-bottom-arrow {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 48px;
+        height: 48px;
+        margin: 25px auto 35px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        font-size: 28px;
+        color: var(--brown);
+        text-decoration: none;
+        box-sizing: border-box;
+    }
+
+    /* フッターナビゲーション */
+    .about-footer-nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 86%;
+        max-width: 360px;
+        margin: 0 auto 80px;
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+    }
+
+    .about-footer-nav a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 58px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+        letter-spacing: .1em;
+        color: var(--brown);
+        text-decoration: none;
+    }
+}
+
+/* ABOUT：フッター下の余白を調整 */
+@media screen and (max-width: 650px) {
+    .about-footer-nav {
+        margin-bottom: 35px;
+    }
+}
+
+/* PC表示：ABOUTページの区切り線を非表示 */
+@media (min-width: 761px) {
+
+    .about-page .about-profile,
+    .about-page .about-design,
+    .about-page .about-divider,
+    .about-page .about-skills-image {
+        border-bottom: none !important;
+        background: none;
+    }
+
+    .about-page .about-divider {
+        display: none;
+    }
+}
+
+/* =================================
+   ABOUT PC表示：HOMEと同じフッター配置
+================================= */
+@media screen and (min-width: 761px) {
+
+    .about-works {
+        position: relative;
+        padding-bottom: 110px;
+    }
+
+    /* フッターナビを横並びにする */
+    .about-footer-nav {
+        position: absolute;
+        left: 0;
+        bottom: 30px;
+        display: flex;
+        width: auto;
+        max-width: none;
+        margin: 0;
+        gap: 22px;
+        border: none;
+    }
+
+    .about-footer-nav a {
+        display: block;
+        min-height: auto;
+        padding: 0;
+        border: none;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+    }
+
+    /* トップへ戻る矢印を右下に配置 */
+    .about-bottom-arrow {
+        position: absolute;
+        right: 0;
+        bottom: 24px;
+        width: 42px;
+        height: 42px;
+        margin: 0;
+        font-size: 22px;
+    }
+}
+
+/* ABOUT PC：左右の余白を広げる */
+@media screen and (min-width: 761px) {
+    .about-inner {
+        width: 75%;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ABOUT PC：各セクションの上下にゆとりを持たせる */
+@media screen and (min-width: 761px) {
+    .about-profile {
+        padding-top: 150px;
+        padding-bottom: 150px;
+    }
+
+    .about-design {
+        padding-top: 150px;
+        padding-bottom: 150px;
+    }
+}
+
+/* ABOUT：ヘッダー下から見出し画像までの余白（PCのみ） */
+@media screen and (min-width: 761px) {
+    .about-page {
+        padding-top: 60px;
+    }
+}
+
+/* MY FAVORITE THING：最後の画像とフッターの間隔 */
+@media screen and (min-width: 761px) {
+    .about-works {
+        padding-bottom: 150px;
+    }
+}
+
+/* The Heart of My Design：PC表示調整 */
+@media screen and (min-width: 761px) {
+    .about-design .about-copy {
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .about-design .about-copy h2 {
+        font-size: clamp(20px, 2vw, 25px);
+        white-space: nowrap;
+    }
+}

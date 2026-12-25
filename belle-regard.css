@@ -1,0 +1,51 @@
+/* Belle Regard detail page */
+.belle-page {
+  background: var(--ivory, #f7f3ec);
+  color: var(--dark, #33251f);
+  padding: clamp(55px, 8vw, 105px) 24px 100px;
+  font-family: "Noto Sans JP", sans-serif;
+}
+.belle-inner { width: min(100%, 1000px); margin: 0 auto; }
+.belle-eyebrow, .belle-label {
+  color: var(--brown, #80634f);
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: .16em;
+  font-size: 13px;
+}
+.belle-title {
+  margin: 12px 0 0;
+  font: 500 clamp(42px, 7vw, 76px)/1.05 "Cormorant Garamond", serif;
+  color: var(--dark, #33251f);
+}
+.belle-lead { margin: 14px 0 42px; letter-spacing: .12em; }
+.belle-main-visual { width: min(100%, 760px); margin: 0 auto clamp(65px, 9vw, 110px); }
+.belle-main-visual img, .belle-gallery img { display:block; width:100%; height:auto; }
+.belle-section { margin: 0 auto clamp(70px, 9vw, 110px); }
+.belle-label { margin: 0 0 12px; }
+.belle-section h2 { margin: 0 0 24px; font-size: clamp(22px, 3vw, 30px); font-weight: 500; letter-spacing: .06em; }
+.belle-concept { max-width: 760px; }
+.belle-concept > p:last-child { line-height: 2.2; letter-spacing: .04em; }
+.belle-gallery { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items:start; }
+.belle-gallery figure { margin:0; }
+.belle-gallery figure:first-child { grid-column: 1 / -1; width: min(100%, 760px); justify-self:center; }
+.belle-point-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px; }
+.belle-point-grid article { border-top:1px solid var(--line, #d8cbbd); padding-top:18px; }
+.belle-point-grid h3 { margin:0 0 12px; font:500 23px "Cormorant Garamond", serif; letter-spacing:.12em; }
+.belle-point-grid p { margin:0; line-height:2; font-size:14px; }
+.belle-production { max-width:760px; }
+.belle-production dl { margin:0; border-top:1px solid var(--line, #d8cbbd); }
+.belle-production dl div { display:grid; grid-template-columns:150px 1fr; gap:20px; padding:16px 0; border-bottom:1px solid var(--line, #d8cbbd); line-height:1.8; }
+.belle-production dt { color:var(--brown, #80634f); }
+.belle-production dd { margin:0; }
+.belle-back { display:flex; justify-content:space-between; align-items:center; width:min(100%, 760px); margin:0 auto; padding:18px 0; border-top:1px solid var(--line, #d8cbbd); border-bottom:1px solid var(--line, #d8cbbd); color:inherit; text-decoration:none; font:500 20px "Cormorant Garamond", serif; letter-spacing:.12em; }
+.belle-back span { font-family: sans-serif; transition:transform .25s ease; }
+.belle-back:hover span { transform:translateX(6px); }
+@media (max-width:760px) {
+  .belle-page { padding:48px 18px 70px; }
+  .belle-lead { margin-bottom:32px; }
+  .belle-main-visual { width:100%; margin-bottom:65px; }
+  .belle-gallery { grid-template-columns:1fr; gap:18px; }
+  .belle-gallery figure:first-child { grid-column:auto; width:100%; }
+  .belle-point-grid { grid-template-columns:1fr; gap:24px; }
+  .belle-production dl div { grid-template-columns:1fr; gap:4px; }
+}

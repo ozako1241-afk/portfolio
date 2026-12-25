@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OZAKI KONOMIへのお問い合わせページ">
+    <title>CONTACT | MY PORTFOLIO | OZAKI KONOMI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="contact.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body id="top">
+
+    <header class="site-header">
+        <a class="site-logo" href="index.html">
+            <img src="img/logo.ozakikonomi.png" alt="OZAKI KONOMI">
+        </a>
+
+        <button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="global-nav">
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <a href="works.html">WORKS</a>
+            <a href="blog.html">BLOG</a>
+            <a href="contact.html" class="current" aria-current="page">CONTACT</a>
+        </nav>
+    </header>
+
+
+    <main class="contact-page">
+
+        <section class="contact-inner">
+
+            <!-- 左側 -->
+            <div class="contact-intro">
+
+                <div class="contact-heading">
+                    <img src="img/logo.contact.png" alt="CONTACT" class="contact-heading-image">
+
+                    <div class="contact-line"></div>
+                </div>
+                <div class="contact-message">
+                    <p>
+                        ご質問やメッセージなどがございましたら、<br>
+                        お気軽にお問い合わせください。
+                    </p>
+                </div>
+
+                <!-- 封筒と装飾 -->
+                <div class="contact-envelope">
+                    <img src="img/contact-decoration.png" alt="" class="contact-decoration">
+
+                    <img src="img/mail.contact.png" alt="クルミ柄の封筒" class="contact-envelope-main">
+                </div>
+
+            </div>
+            <!-- 左側ここまで -->
+
+            <!-- 右側 -->
+            <div class="contact-form-area">
+
+                <form class="contact-form" id="contactForm">
+
+                    <div class="contact-field">
+                        <label for="contact-name">
+                            お名前 <span>＊</span>
+                        </label>
+                        <input type="text" id="contact-name" name="name" placeholder="お名前を入力してください" required>
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="contact-email">
+                            メールアドレス <span>＊</span>
+                        </label>
+                        <input type="email" id="contact-email" name="email" placeholder="example@email.com" required>
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="contact-subject">件名</label>
+                        <input type="text" id="contact-subject" name="subject" placeholder="件名を入力してください">
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="contact-message">
+                            お問い合わせ内容 <span>＊</span>
+                        </label>
+                        <textarea id="contact-message" name="message" rows="6" placeholder="お問い合わせ内容を入力してください"
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="contact-submit">
+                        送信 <span>→</span>
+                    </button>
+
+                </form>
+
+            </div>
+            <!-- 右側ここまで -->
+
+        </section>
+
+        <p class="contact-email">
+            <span>✉</span> ozako1241@gmail.com
+        </p>
+
+    </main>
+
+    <!-- トップへ戻る矢印 -->
+    <a class="contact-bottom-arrow" href="#top" aria-label="ページの一番上へ">↑</a>
+
+    <!-- フッターナビゲーション -->
+    <nav class="contact-footer-nav">
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="works.html">WORKS</a>
+        <a href="blog.html">BLOG</a>
+    </nav>
+
+    <!-- フッターロゴ -->
+    <footer class="site-footer">
+        <img src="img/logo.myportfolio.png" alt="MY PORTFOLIO">
+    </footer>
+
+    <script>
+        const contactForm = document.getElementById("contactForm");
+
+        contactForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById("contact-name").value.trim();
+            const email = document.getElementById("contact-email").value.trim();
+            const subject = document.getElementById("contact-subject").value.trim();
+            const message = document.getElementById("contact-message").value.trim();
+
+            const mailSubject = subject || "ポートフォリオからのお問い合わせ";
+
+            const mailBody =
+                "お名前：" + name + "\n" +
+                "メールアドレス：" + email + "\n\n" +
+                "お問い合わせ内容：\n" + message;
+
+            const mailto = "mailto:ozako1241@gmail.com" +
+                "?subject=" + encodeURIComponent(mailSubject) +
+                "&body=" + encodeURIComponent(mailBody);
+
+            window.location.href = mailto;
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,457 @@
+/* WORKS PAGE 専用CSS：共通のstyle.cssは変更しません */
+.works-page {
+    position: relative;
+    overflow: hidden;
+    background: #faf6ef;
+    padding: 75px 0 90px
+}
+
+.works-page:before {
+    width: 300px;
+    height: 260px;
+    top: -110px;
+    left: -125px;
+    border-radius: 45% 55% 60% 40%;
+    transform: rotate(-25deg)
+}
+
+.works-page:after {
+    width: 330px;
+    height: 230px;
+    right: -120px;
+    bottom: -110px;
+    border-radius: 55% 45% 35% 65%
+}
+
+.works-inner {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, 88%);
+    margin: 0 auto
+}
+
+.works-heading {
+    text-align: center;
+    margin-bottom: 55px
+}
+
+.works-kicker {
+    margin: 0 0 8px;
+    color: #a18b75;
+    font: 12px var(--serif);
+    letter-spacing: .2em
+}
+
+.works-heading h1 {
+    margin: 0;
+    color: #89694f;
+    font: 500 clamp(42px, 5vw, 58px)/1.1 var(--serif);
+    letter-spacing: .16em
+}
+
+.works-heading-line {
+    display: block;
+    width: 58px;
+    height: 1px;
+    margin: 22px auto 18px;
+    background: #b9a38c
+}
+
+.works-intro {
+    margin: 0;
+    color: #75695e;
+    font: 13px/2 var(--sans);
+    letter-spacing: .04em
+}
+
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 48px;
+    row-gap: 58px
+}
+
+.work-card {
+    min-width: 0
+}
+
+.work-image-link,
+.work-placeholder {
+    position: relative;
+    display: flex;
+    width: 100%;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    background: #eee5da;
+    text-decoration: none
+}
+
+.work-image-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s ease
+}
+
+.work-image-link:hover img {
+    transform: scale(1.045)
+}
+
+.work-view {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 7px 11px;
+    background: rgba(250, 246, 239, .92);
+    color: #89694f;
+    font: 10px var(--serif);
+    letter-spacing: .12em;
+    opacity: 0;
+    transition: opacity .3s
+}
+
+.work-image-link:hover .work-view {
+    opacity: 1
+}
+
+.work-info {
+    padding: 17px 3px 0
+}
+
+.work-category {
+    margin: 0 0 7px;
+    color: #a18b75;
+    font: 10px var(--serif);
+    letter-spacing: .16em
+}
+
+.work-info h2 {
+    margin: 0 0 10px;
+    color: #705640;
+    font: 500 19px/1.5 var(--serif)
+}
+
+.work-description {
+    margin: 0;
+    color: #75695e;
+    font: 12px/2 var(--sans)
+}
+
+.work-meta {
+    display: grid;
+    gap: 5px;
+    margin: 13px 0 0;
+    font: 11px/1.7 var(--sans)
+}
+
+.work-meta div {
+    display: flex;
+    gap: 12px
+}
+
+.work-meta dt {
+    min-width: 65px;
+    color: #a18b75
+}
+
+.work-meta dd {
+    margin: 0;
+    color: #75695e
+}
+
+.work-placeholder {
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid rgba(169, 141, 112, .22);
+    background: linear-gradient(145deg, rgba(255, 255, 255, .35), transparent 55%), #eee5da;
+    color: #9a846e
+}
+
+.placeholder-number {
+    font: 42px/1 var(--serif);
+    letter-spacing: .08em;
+    opacity: .7
+}
+
+.placeholder-title {
+    color: #89694f;
+    font: 500 25px var(--serif);
+    letter-spacing: .06em
+}
+
+.placeholder-note {
+    font: 10px var(--serif);
+    letter-spacing: .18em
+}
+
+.work-placeholder-cafe {
+    background: radial-gradient(circle at 75% 25%, rgba(255, 255, 255, .55), transparent 28%), linear-gradient(145deg, #e9ddcf, #d8c4ae)
+}
+
+.works-back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #a98d70;
+    border-radius: 50%;
+    background: rgba(250, 246, 239, .95);
+    color: #89694f;
+    font-size: 22px;
+    text-decoration: none;
+    transition: background .25s, color .25s
+}
+
+.works-back-to-top:hover {
+    background: #89694f;
+    color: #fff
+}
+
+@media(max-width:900px) {
+    .works-grid {
+        column-gap: 28px;
+        row-gap: 45px
+    }
+}
+
+@media(max-width:650px) {
+    .works-page {
+        padding: 55px 0 70px
+    }
+
+    .works-inner {
+        width: 88%
+    }
+
+    .works-heading {
+        margin-bottom: 35px
+    }
+
+    .works-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .work-info {
+        padding-top: 12px
+    }
+
+    .work-info h2 {
+        font-size: 16px
+    }
+
+    .work-description {
+        font-size: 11px
+    }
+
+    .placeholder-title {
+        font-size: 19px
+    }
+
+    .works-back-to-top {
+        right: 14px;
+        bottom: 14px;
+        width: 38px;
+        height: 38px
+    }
+}
+
+@media(max-width:420px) {
+    .works-grid {
+        column-gap: 13px;
+        row-gap: 28px
+    }
+
+    .work-meta div {
+        display: block
+    }
+}
+
+.works-heading {
+    text-align: center;
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+}
+
+.works-heading-image {
+    display: block;
+    width: 150px;
+    height: auto;
+    margin: 0 auto 28px;
+}
+
+.works-intro {
+    margin: 0;
+}
+
+.work-info h2 {
+    text-align: center;
+}
+
+.work-description {
+    text-align: left;
+}
+
+.work-meta {
+    justify-content: center;
+    text-align: center;
+}
+
+.work-meta div {
+    justify-content: center;
+}
+
+/* WORKS：作品情報の余白調整 */
+
+/* BANNER DESIGN */
+.work-info .work-category {
+    margin: 24px 0 16px;
+    text-align: center;
+}
+
+/* CA NORD / Christmas SALE */
+.work-info h2 {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+/* 作品説明文 */
+.work-info .work-description {
+    margin-bottom: 0;
+    text-align: left;
+}
+
+/* 担当・使用ツール */
+.work-info .work-meta {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 18px 0 28px;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+}
+
+/* 情報を中央揃え */
+.work-info .work-meta div {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* =================================
+   WORKS FOOTER
+   HOMEとデザインを統一
+================================= */
+
+@media screen and (max-width: 650px) {
+
+    /* トップへ戻る矢印 */
+    .works-bottom-arrow {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 48px;
+        height: 48px;
+        margin: 25px auto 35px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        font-size: 28px;
+        color: var(--brown);
+        text-decoration: none;
+        box-sizing: border-box;
+    }
+
+    /* フッターナビゲーション */
+    .works-footer-nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 86%;
+        max-width: 360px;
+        margin: 0 auto;
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+    }
+
+    .works-footer-nav a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 58px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+        letter-spacing: .1em;
+        color: var(--brown);
+        text-decoration: none;
+    }
+}
+
+
+/* WORKS：ナビゲーション下の余白 */
+@media screen and (max-width: 650px) {
+    .works-footer-nav {
+        margin-bottom: 80px;
+    }
+}
+
+/* WORKS：PC表示の見出し下の横線を削除 */
+@media screen and (min-width: 651px) {
+    .works-heading {
+        border-bottom: none;
+    }
+}
+
+/* WORKS：PC表示の上部余白をABOUTに合わせる */
+@media screen and (min-width: 651px) {
+    .works-page {
+        padding-top: 110px;
+    }
+}
+
+/* PC：WORKSフッターをABOUTと統一 */
+@media screen and (min-width: 651px) {
+
+    .works-bottom-arrow {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        margin: 0 7% 30px auto;
+        border: 1px solid #c7b7a5;
+        border-radius: 50%;
+        color: var(--brown);
+        font-size: 22px;
+        text-decoration: none;
+    }
+
+    .works-footer-nav {
+        display: flex;
+        justify-content: flex-start;
+        gap: 22px;
+        width: 86%;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 0 27px;
+    }
+
+    .works-footer-nav a {
+        font-family: var(--serif);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        color: var(--brown);
+        text-decoration: none;
+    }
+
+    .works-footer-nav a:hover {
+        opacity: 0.6;
+    }
+}

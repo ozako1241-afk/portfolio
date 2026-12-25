@@ -1,23 +1,29 @@
 @charset "UTF-8";
-:root {
-    --ivory: #f7f4ed;
-    --cream: #eee7dc;
-    --beige: #e3d7c8;
-    --brown: #806b58;
-    --dark: #4c443d;
-    --line: #d4c7b7;
 
+:root {
+    /* カラー */
+    --ivory: #F8F4EC;
+    --cream: #F1ECE3;
+    --beige: #B8AD9D;
+    --brown: #908C84;
+    --dark: #625D56;
+    --line: #DCD4C8;
+
+    /* フォント */
     --serif: "Cormorant Garamond", serif;
     --japanese-serif: "Shippori Mincho", serif;
     --sans: "Noto Sans JP", sans-serif;
 }
+
 * {
     box-sizing: border-box;
 }
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
 }
+
 body {
     margin: 0;
     color: var(--dark);
@@ -25,14 +31,17 @@ body {
     font: 14px/1.9 var(--japanese-serif);
     letter-spacing: 0.06em;
 }
+
 a {
     color: inherit;
     text-decoration: none;
 }
+
 img {
     display: block;
     max-width: 100%;
 }
+
 .site-header {
     height: 78px;
     padding: 0 5.5%;
@@ -50,7 +59,9 @@ img {
     flex-direction: column;
     line-height: 1.15;
     width: 220px;
+    font-family: var(--serif);
 }
+
 .site-logo img {
     width: 100%;
     height: auto;
@@ -61,70 +72,108 @@ img {
     letter-spacing: 0.12em;
     color: var(--brown);
 }
+
 .logo-sub {
     margin-top: 4px;
     font-size: 8px;
     letter-spacing: 0.2em;
     color: #9a8b7b;
 }
+
 .global-nav {
     display: flex;
     gap: clamp(22px, 4vw, 58px);
 }
+
 .global-nav a {
-    font: 16px var(--serif);
-    letter-spacing: 0.12em;
-    color: #756452;
+    position: relative;
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: var(--brown);
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
+
+/* ホバー時の下線 */
+.global-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 100%;
+    height: 1px;
+    background: var(--beige);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.global-nav a:hover::after,
+.global-nav a.current::after {
+    transform: scaleX(1);
+}
+
 .global-nav a:hover,
 .global-nav .current {
-    color: #a78c6e;
+    color: var(--beige);
 }
+
 .menu-toggle {
     display: none;
 }
+
 .hero {
-    height: min(50vw, 620px);
-    min-height: 420px;
+    height: min(44vw, 560px);
+    min-height: 380px;
     position: relative;
     overflow: hidden;
     background: #b8a18a;
     isolation: isolate;
 }
+
 .hero-slides,
 .hero-slide {
     position: absolute;
     inset: 0;
 }
+
 .hero-slide {
     opacity: 0;
     transition: opacity 2.2s ease-in-out;
     z-index: 0;
 }
+
 .hero-slide.is-active {
     opacity: 1;
     z-index: 1;
 }
+
 .hero-slide img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center 52%;
 }
+
+/* 2枚目：画像全体を切らずに表示 */
 .hero-slide-contain {
-    display: grid;
-    place-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background: #e9dfd1;
 }
-/* 2枚目の画像は全体を表示する */
+
 .hero-slide-contain img {
+    display: block;
     width: auto;
-    height: auto;
+    height: 100%;
     max-width: 100%;
-    max-height: 100%;
     object-fit: contain;
     object-position: center center;
 }
+
 .hero-shade {
     position: absolute;
     inset: 0;
@@ -134,6 +183,7 @@ img {
         linear-gradient(90deg, rgba(42, 32, 24, 0.23), transparent 72%),
         linear-gradient(0deg, rgba(42, 32, 24, 0.16), transparent 45%);
 }
+
 .hero-copy {
     position: absolute;
     z-index: 3;
@@ -143,21 +193,25 @@ img {
     color: #fffaf2;
     text-shadow: 0 2px 16px rgba(45, 31, 20, 0.25);
 }
+
 .hero-eyebrow {
     margin: 0 0 10px;
     font-size: 10px;
     letter-spacing: 0.22em;
 }
+
 .hero-copy h1 {
     margin: 0;
     font: 400 clamp(42px, 7vw, 82px)/1 var(--serif);
     letter-spacing: 0.08em;
 }
+
 .hero-tagline {
     margin: 18px 0 0;
     font: clamp(14px, 1.6vw, 19px) var(--serif);
     letter-spacing: 0.12em;
 }
+
 .slide-indicator {
     position: absolute;
     z-index: 5;
@@ -166,6 +220,7 @@ img {
     display: flex;
     gap: 10px;
 }
+
 .slide-dot {
     width: 7px;
     height: 7px;
@@ -175,9 +230,11 @@ img {
     padding: 0;
     cursor: pointer;
 }
+
 .slide-dot.is-active {
     background: #fffaf2;
 }
+
 .scroll-cue {
     position: absolute;
     z-index: 5;
@@ -191,27 +248,32 @@ img {
     font: 10px var(--serif);
     letter-spacing: 0.18em;
 }
+
 .scroll-cue i {
     width: 38px;
     height: 1px;
     background: currentColor;
 }
+
 .section-wrap {
     width: min(1080px, 86%);
     margin: 0 auto;
 }
+
 .intro {
     position: relative;
     text-align: center;
     padding: 74px 0 80px;
     border-bottom: 1px solid var(--line);
 }
+
 .section-kicker {
     margin: 0 0 9px;
     color: #a18c75;
     font: 12px var(--serif);
     letter-spacing: 0.2em;
 }
+
 .intro h2 {
     margin: 0;
     font-size: clamp(22px, 3vw, 30px);
@@ -219,12 +281,14 @@ img {
     font-weight: 500;
     letter-spacing: 0.12em;
 }
+
 .intro-text {
     margin: 18px 0 20px;
     color: var(--brown);
     font-size: 13px;
     line-height: 2.2;
 }
+
 .text-link {
     display: inline-flex;
     align-items: center;
@@ -236,12 +300,15 @@ img {
     letter-spacing: 0.14em;
     transition: gap 0.3s;
 }
+
 .text-link:hover {
     gap: 28px;
 }
+
 .text-link span {
     font-size: 16px;
 }
+
 .walnut-mark {
     position: absolute;
     color: #b59b7e;
@@ -249,17 +316,21 @@ img {
     opacity: 0.55;
     top: 50%;
 }
+
 .walnut-left {
     left: 8%;
 }
+
 .walnut-right {
     right: 8%;
 }
+
 .works-section,
 .blog-section {
     padding: 78px 0 68px;
     border-bottom: 1px solid var(--line);
 }
+
 .section-heading {
     text-align: center;
     margin-bottom: 38px;
@@ -271,33 +342,42 @@ img {
     letter-spacing: 0.18em;
     color: var(--brown);
 }
-.section-heading > p:last-child {
+
+.section-heading>p:last-child {
     margin: 12px 0 0;
     font-size: 12px;
     color: #8b7e70;
 }
+
 .works-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 40px;
+    max-width: 800px;
+    margin: 0 auto;
 }
+
 .work-card {
     text-align: center;
 }
+
 .work-image {
     aspect-ratio: 1 / 1;
     overflow: hidden;
     background: #e9e1d7;
 }
+
 .work-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.6s;
 }
+
 .work-card:hover img {
     transform: scale(1.045);
 }
+
 .work-category {
     display: block;
     margin: 17px 0 3px;
@@ -305,31 +385,39 @@ img {
     font-size: 10px;
     letter-spacing: 0.15em;
 }
+
 .work-card h3 {
     margin: 0;
     font: 19px var(--serif);
     color: var(--brown);
 }
+
 .section-more {
     display: flex;
     width: max-content;
     margin: 34px 0 0 auto;
 }
+
 .blog-section {
     padding-top: 72px;
 }
+
 .blog-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 7%;
+    gap: 40px;
     align-items: start;
+    max-width: 800px;
+    margin: 0 auto;
 }
+
 .blog-item {
     margin: 0;
     text-align: center;
 }
+
 .blog-image {
-    width: min(100%, 220px);
+    width: 100%;
     aspect-ratio: 1;
     margin: auto;
     border-radius: 50%;
@@ -337,43 +425,53 @@ img {
     border: 7px solid #eee6da;
     box-shadow: 0 0 0 1px #d8c9b7;
 }
+
 .blog-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-.blog-item span {
+
+.blog-item>span {
     margin-top: 16px;
     font-size: 12px;
     color: #776a5d;
     display: block;
 }
+
 .bottom-section {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6%;
     padding: 82px 0;
 }
+
 .about-mini {
-    padding-right: 6%;
-    border-right: 1px solid var(--line);
+    padding: 100px 0 110px;
+    border-bottom: 1px solid var(--line);
+    border-right: none;
 }
+
 .contact-mini {
     padding-left: 2%;
 }
+
 .align-left {
     text-align: left;
     margin-bottom: 25px;
 }
+
 .align-left h2 {
     font-size: 31px;
 }
+
 .about-mini-content {
     display: grid;
     grid-template-columns: 135px 1fr;
     gap: 24px;
     align-items: center;
 }
+
 .avatar {
     width: 135px;
     aspect-ratio: 1;
@@ -381,49 +479,44 @@ img {
     border-radius: 50%;
     background: #e4d9cb;
 }
+
 .about-mini-content h3 {
     margin: 0 0 8px;
     font-size: 15px;
     font-weight: 500;
 }
+
 .about-mini-content p,
-.contact-mini > p {
+.contact-mini>p {
     margin: 0 0 17px;
     color: #817568;
     font-size: 12px;
     line-height: 2;
 }
-.contact-image-link {
-    display: block;
-    width: min(100%, 360px);
-    margin: 0 auto 16px;
-    overflow: hidden;
-}
+
+/* CONTACT 封筒 */
 .contact-image-link {
     display: block;
     width: min(100%, 300px);
     margin: 0 auto 16px;
     overflow: hidden;
 }
+
 .contact-image-link img {
+    display: block;
     width: 100%;
     height: auto;
     object-fit: contain;
-    transition:
-        transform 0.4s,
-        opacity 0.4s;
-}
-
-.contact-image-link img {
     transition:
         transform 0.4s ease,
         filter 0.4s ease;
 }
 
+/* ホバーしても封筒の位置と影を変えない */
 .contact-image-link:hover img {
-    transform: translateY(-6px);
-    filter: drop-shadow(0 8px 7px rgba(128, 107, 88, 0.25));
+    filter: none;
 }
+
 .contact-image-link:focus {
     outline: none;
 }
@@ -433,6 +526,8 @@ img {
     outline-offset: 4px;
 }
 
+/* ------ここまで↑↑CONTACT 封筒------- */
+
 .site-footer {
     position: relative;
     padding: 27px 8%;
@@ -440,20 +535,24 @@ img {
     text-align: center;
     color: #8b7e70;
 }
+
 .site-footer img {
     display: block;
     margin-left: auto;
     margin-right: auto;
 }
+
 .footer-logo {
     font: 17px var(--serif);
     letter-spacing: 0.18em;
     color: var(--brown);
 }
+
 .site-footer p {
     margin: 4px 0 0;
     font-size: 10px;
 }
+
 .contact-mini {
     position: relative;
     padding-bottom: 50px;
@@ -480,45 +579,53 @@ img {
 }
 
 .works-section .section-heading img,
-.intro > img {
+.intro>img {
     display: block;
     margin-left: auto;
     margin-right: auto;
 }
+
 .blog-section .section-heading img {
     display: block;
     margin-left: auto;
     margin-right: auto;
 }
+
 /* ABOUT ME・CONTACTの見出しを中央配置 */
 .bottom-section .section-heading img {
     display: block;
     margin-left: auto;
     margin-right: auto;
 }
+
 .intro .text-link {
     display: flex;
     width: max-content;
     margin-left: auto;
     margin-right: 0;
 }
+
 .about-mini-content .text-link {
     display: flex;
     width: max-content;
     margin-left: auto;
     margin-right: 0;
 }
+
 @media (max-width: 760px) {
     .site-header {
         height: 68px;
         padding: 0 6%;
     }
+
     .site-logo {
         width: 175px;
     }
+
     .logo-name {
         font-size: 18px;
     }
+
     .menu-toggle {
         display: flex;
         width: 38px;
@@ -529,11 +636,13 @@ img {
         flex-direction: column;
         justify-content: space-around;
     }
+
     .menu-toggle span {
         width: 27px;
         height: 1px;
         background: var(--brown);
     }
+
     .global-nav {
         position: absolute;
         top: 68px;
@@ -550,115 +659,145 @@ img {
         transform: translateY(-8px);
         transition: 0.3s;
     }
+
     .global-nav.is-open {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
     }
+
     .hero {
         height: 66vw;
         min-height: 310px;
         max-height: 440px;
     }
+
     .hero-copy {
         left: 7%;
     }
+
     .hero-copy h1 {
         font-size: clamp(37px, 10vw, 58px);
     }
+
     .hero-eyebrow {
         font-size: 8px;
     }
+
     .hero-tagline {
         font-size: 13px;
     }
+
     .section-wrap {
         width: 88%;
     }
+
     .intro {
         padding: 58px 0 62px;
     }
+
     .intro h2 {
         font-size: 22px;
     }
+
     .intro-text {
         font-size: 12px;
     }
+
     .walnut-left {
         left: 1%;
     }
+
     .walnut-right {
         right: 1%;
     }
+
     .works-section,
     .blog-section {
         padding: 60px 0 54px;
     }
+
     .section-heading {
         margin-bottom: 28px;
     }
+
     .section-heading h2 {
         font-size: 31px;
     }
+
     .works-grid {
         gap: 14px;
     }
+
     .work-category {
         font-size: 8px;
         margin-top: 12px;
     }
+
     .work-card h3 {
         font-size: 14px;
     }
+
     .blog-grid {
         gap: 4%;
     }
+
     .blog-image {
         border-width: 4px;
     }
+
     .blog-item span {
         display: block;
         margin-top: 16px;
         font-size: 12px;
         color: #776a5d;
     }
+
     .bottom-section {
         grid-template-columns: 1fr;
         gap: 48px;
         padding: 62px 0;
     }
+
     .about-mini {
         padding-right: 0;
         border-right: 0;
         border-bottom: 1px solid var(--line);
         padding-bottom: 42px;
     }
+
     .about-mini-content {
         grid-template-columns: 105px 1fr;
         gap: 18px;
     }
+
     .avatar {
         width: 105px;
     }
-    .contact-mini > img {
+
+    .contact-mini>img {
         max-height: 190px;
     }
-    .back-to-top {
-    }
+
+    .back-to-top {}
 }
+
 @media (max-width: 420px) {
     .hero {
         min-height: 280px;
     }
+
     .hero-copy h1 {
         font-size: 34px;
     }
+
     .works-grid {
         grid-template-columns: 1fr;
         gap: 30px;
         width: 78%;
         margin: auto;
     }
+
     .work-image {
         aspect-ratio: 1.08/1;
         overflow: hidden;
@@ -666,6 +805,7 @@ img {
         box-shadow: none;
         border: none;
     }
+
     .work-image img {
         width: 100%;
         height: 100%;
@@ -673,10 +813,12 @@ img {
         box-shadow: none;
         transition: transform 0.6s;
     }
+
     .blog-grid {
         grid-template-columns: 1fr;
         gap: 28px;
     }
+
     .blog-image {
         width: min(100%, 245px);
         aspect-ratio: 1;
@@ -694,19 +836,23 @@ img {
         object-fit: cover;
         box-shadow: none;
     }
+
     .about-mini-content {
         grid-template-columns: 1fr;
         text-align: center;
     }
+
     .avatar {
         margin: 0 auto 8px;
     }
+
     .align-left {
         text-align: center;
     }
 }
 
 @media (max-width: 760px) {
+
     .works-section,
     .blog-section {
         padding: 50px 0;
@@ -743,26 +889,29 @@ img {
     }
 
     .about-mini-content p,
-    .contact-mini > p {
+    .contact-mini>p {
         font-size: 13px;
     }
 }
+
 /* パソコン表示のヒーロー画像調整 */
 @media (min-width: 761px) {
     .hero {
-        height: min(56vw, 760px);
+        height: min(44vw, 560px);
     }
 
     .hero-slide img {
         object-position: center bottom;
     }
 }
+
 /* 2枚目の画像だけ、パソコンで下側を見やすくする */
 @media (min-width: 761px) {
     .hero-slide-contain img {
         object-position: center bottom;
     }
 }
+
 /* プロフィール画像のホバーアニメーション */
 .avatar-hover {
     position: relative;
@@ -811,6 +960,7 @@ img {
         margin: 0 auto 8px;
     }
 }
+
 /* ABOUT ME・CONTACTの見出し */
 .about-mini .section-heading,
 .contact-mini .section-heading {
@@ -823,4 +973,679 @@ img {
     width: 150px;
     height: auto;
     margin: 0 auto 25px;
+}
+
+/* ABOUT リスとくるみの配置 */
+.intro-layout {
+    position: relative;
+    min-height: 190px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.squirrel-orbit {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 190px;
+    height: 190px;
+}
+
+.intro-copy {
+    width: 100%;
+    text-align: center;
+}
+
+.intro-copy>img {
+    display: block;
+    max-width: 180px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto 50px;
+}
+
+.intro-copy p {
+    color: var(--brown);
+    line-height: 2.3;
+    font-family: var(--japanese-serif);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    margin-top: 0;
+}
+
+@media (max-width: 760px) {
+    .intro-layout {
+        min-height: auto;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .squirrel-orbit {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 110px;
+        height: 110px;
+        flex-shrink: 0;
+        margin: 0 auto;
+    }
+
+    .intro-copy {
+        width: 100%;
+    }
+
+    .intro-copy p {
+        font-family: var(--japanese-serif);
+        font-size: 12px;
+    }
+}
+
+.intro-copy>img {
+    max-width: 140px;
+}
+
+.intro-copy p {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    line-height: 2.3;
+}
+
+
+/* くるみの輪とリスのアニメーション */
+
+/* くるみの輪は固定 */
+.walnut-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* リスだけが輪の周りを走る */
+.squirrel-run {
+    position: absolute;
+    width: 48px;
+    height: auto;
+    offset-path: ellipse(46% 46% at 50% 50%);
+    offset-distance: 0%;
+    offset-anchor: center;
+    offset-rotate: auto;
+    transform: scaleX(-1);
+    animation: squirrelRun 12s linear infinite;
+}
+
+@keyframes squirrelRun {
+    to {
+        offset-distance: 100%;
+    }
+}
+
+/* スマホ表示 */
+@media (max-width: 760px) {
+    .squirrel-orbit {
+        width: 110px;
+        height: 110px;
+    }
+
+    .squirrel-run {
+        width: 32px;
+    }
+}
+
+/* CONTACT 封筒 */
+.contact-image-link {
+    display: block;
+    width: min(100%, 300px);
+    margin: 0 auto 16px;
+    transition: transform 0.5s ease;
+}
+
+.contact-image-link:hover {
+    transform: translateY(-8px);
+}
+
+.contact-image-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* スマホでは動きを控えめに */
+@media (hover: none) {
+    .contact-image-link:hover {
+        transform: none;
+    }
+}
+
+/* ==============================
+   ABOUT 小鳥が枝に止まるアニメーション
+============================== */
+
+.intro-copy {
+    position: relative;
+}
+
+/* 枝の位置は固定 */
+.about-bird-scene {
+    position: absolute;
+    width: 125px;
+    height: 70px;
+    top: -55px;
+    left: calc(50% + 105px);
+    z-index: 5;
+}
+
+/* 枝 */
+.about-branch {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    left: 0;
+    bottom: 0;
+}
+
+/* 小鳥 */
+.about-bird {
+    position: absolute;
+    display: block;
+    width: 55px;
+    left: 12%;
+    bottom: 22px;
+    z-index: 2;
+    opacity: 0;
+    transform: translate(180px, -45px);
+    animation: birdLanding 2s ease-out 0.5s forwards;
+}
+
+.about-bird img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 右から飛んできて枝に着地 */
+@keyframes birdLanding {
+    0% {
+        opacity: 0;
+        transform: translate(180px, -45px) rotate(12deg);
+    }
+
+    55% {
+        opacity: 1;
+        transform: translate(65px, -25px) rotate(-8deg);
+    }
+
+    80% {
+        transform: translate(-5px, 3px) rotate(4deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0);
+    }
+}
+
+/* 着地後のちょこんとした動き */
+.about-bird:hover img {
+    animation: birdPeek 0.6s ease-in-out;
+}
+
+@keyframes birdPeek {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    50% {
+        transform: rotate(-8deg) translateY(-3px);
+    }
+}
+
+/* スマホ */
+@media (max-width: 760px) {
+    .about-bird-scene {
+        width: 105px;
+        height: 65px;
+        top: auto;
+        left: auto;
+        right: 0;
+        bottom: -35px;
+    }
+}
+
+.about-bird {
+    width: 40px;
+    bottom: 15px;
+}
+}
+
+
+/* BLOG 写真のホバー表示 */
+.blog-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.blog-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ホバー時に表示するタイトル */
+.blog-image .blog-hover-title {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 12px;
+    color: #fffaf2;
+    font-family: var(--sans);
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-align: center;
+    background: rgba(76, 68, 61, 0.55);
+    border-radius: 50%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    pointer-events: none;
+}
+
+.blog-item:hover .blog-hover-title,
+.blog-item:focus-visible .blog-hover-title {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==============================
+   HOME ABOUT ME・CONTACT レイアウト
+============================== */
+
+/* ABOUT ME */
+.about-mini {
+    padding: 100px 0 110px;
+    border-bottom: 1px solid var(--line);
+}
+
+.about-mini .section-heading {
+    margin-bottom: 55px;
+}
+
+.about-mini-content {
+    max-width: 650px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 135px 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about-mini-text p {
+    margin: 0 0 12px;
+    color: #817568;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+.about-mini-text .text-link {
+    display: flex;
+    width: max-content;
+    margin: 25px 0 0 auto;
+}
+
+
+/* CONTACT */
+.contact-mini {
+    position: relative;
+    padding: 100px 0 110px;
+    text-align: center;
+}
+
+.contact-mini .section-heading {
+    margin-bottom: 45px;
+}
+
+.contact-mini .contact-image-link {
+    margin: 0 auto;
+}
+
+
+/* ページ上部へ戻る */
+.contact-mini .back-to-top {
+    position: absolute;
+    right: 0;
+    bottom: 30px;
+}
+
+
+/* スマホ */
+@media (max-width: 760px) {
+
+    .about-mini {
+        padding: 65px 0 75px;
+    }
+
+    .about-mini .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .about-mini-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .about-mini-text .text-link {
+        margin: 25px auto 0;
+    }
+
+    .contact-mini {
+        padding: 65px 0 85px;
+    }
+
+    .contact-mini .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .contact-mini .back-to-top {
+        bottom: 20px;
+    }
+}
+
+/* スマホ：WORKSを1列にする */
+@media (max-width: 760px) {
+    .works-grid {
+        grid-template-columns: 1fr;
+        width: 86%;
+        max-width: 360px;
+        gap: 35px;
+    }
+}
+
+/* スマホ：WORKSの小鳥 */
+@media (max-width: 760px) {
+    .works-bird-scene {
+        position: relative;
+        width: 105px;
+        height: 65px;
+        margin: 20px 0 0 auto;
+    }
+
+    .works-bird-scene .about-bird {
+        width: 40px;
+        bottom: 15px;
+    }
+}
+
+/* スマホ：BLOG写真を1列にする */
+@media (max-width: 760px) {
+    .blog-grid {
+        grid-template-columns: 1fr;
+        width: 86%;
+        max-width: 360px;
+        gap: 35px;
+        margin: 0 auto;
+    }
+
+    .blog-image {
+        width: 100%;
+        max-width: 245px;
+        margin: 0 auto;
+    }
+}
+
+/* スマホ：BLOGの小鳥 */
+@media (max-width: 760px) {
+    .blog-bird-scene {
+        position: relative;
+        width: 105px;
+        height: 65px;
+        margin: 20px 0 0 auto;
+    }
+
+    .blog-bird-scene .about-bird {
+        width: 40px;
+        bottom: 15px;
+    }
+}
+
+/* PC：WORKS・BLOGの小鳥の配置 */
+.works-bird-scene,
+.blog-bird-scene {
+    position: relative;
+    width: 125px;
+    height: 70px;
+    margin: 20px 0 0 auto;
+}
+
+/* 小鳥の大きさと位置を統一 */
+.works-bird-scene .about-bird,
+.blog-bird-scene .about-bird {
+    width: 55px;
+    bottom: 22px;
+}
+
+.blog-image:hover .blog-hover-title {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.blog-image img {
+    position: relative;
+    z-index: 1;
+}
+
+.blog-image .blog-hover-title {
+    z-index: 10;
+}
+
+/* BLOG ホバータイトルの配置修正 */
+.blog-item {
+    display: block;
+    position: relative;
+}
+
+.blog-item .blog-image {
+    position: relative !important;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+}
+
+.blog-item .blog-hover-title {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+/* BLOG スマホ：タイトルを常に表示 */
+@media screen and (max-width: 760px) {
+    .blog-section .blog-item .blog-hover-title {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+}
+
+/* ABOUT ME スマホ：文章幅の調整 */
+@media (max-width: 760px) {
+    .about-mini-content {
+        width: 94%;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .about-mini-text {
+        width: 100%;
+        max-width: none;
+    }
+
+    .about-mini-text p {
+        font-size: 12px;
+        letter-spacing: 0;
+        line-height: 2.3;
+    }
+}
+
+/* ABOUT ME スマホ：顔イラストを中央配置 */
+@media (max-width: 760px) {
+    .about-mini-content .avatar-hover {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ABOUT ME 小鳥 */
+.about-mini-bird-scene {
+    position: relative;
+    width: 125px;
+    height: 70px;
+    margin: 20px 0 0 auto;
+}
+
+.about-mini-bird-scene .about-bird {
+    width: 55px;
+    bottom: 22px;
+}
+
+@media (max-width: 760px) {
+    .about-mini-bird-scene {
+        width: 105px;
+        height: 65px;
+        margin: 20px 0 0 auto;
+    }
+
+    .about-mini-bird-scene .about-bird {
+        width: 40px;
+        bottom: 15px;
+    }
+}
+
+/* ABOUT 小鳥：WORKS・BLOGと同じ右下配置 */
+.about-bird-scene {
+    position: relative;
+    width: 125px;
+    height: 70px;
+    margin: 20px 0 0 auto;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+}
+
+/* 小鳥の大きさを統一 */
+.about-bird-scene .about-bird {
+    width: 55px;
+    bottom: 22px;
+}
+
+/* スマホ */
+@media (max-width: 760px) {
+    .about-bird-scene {
+        width: 105px;
+        height: 65px;
+        margin: 20px 0 0 auto;
+    }
+
+    .about-bird-scene .about-bird {
+        width: 40px;
+        bottom: 15px;
+    }
+}
+
+/* CONTACT フッターナビゲーション */
+.contact-mini .footer-nav {
+    position: absolute;
+    left: 0;
+    bottom: 30px;
+    display: flex;
+    gap: 22px;
+}
+
+.contact-mini .footer-nav a {
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--brown);
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.contact-mini .footer-nav a:hover {
+    opacity: 0.6;
+}
+
+/* CONTACT 案内文と封筒の余白 */
+.contact-mini .contact-image-link p {
+    margin-bottom: 42px;
+}
+
+/* CONTACT 封筒の下の余白 */
+.contact-mini .contact-image-link {
+    margin: 0 auto 45px;
+}
+
+/* =================================
+   HOME スマホ用 CONTACT・フッター
+================================= */
+@media screen and (max-width: 760px) {
+
+    /* トップへ戻る矢印：中央配置 */
+    .contact-mini .back-to-top {
+        position: static;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 25px auto 35px;
+    }
+
+    /* フッターナビ：2列×2段 */
+    .contact-mini .footer-nav {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+        gap: 0;
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+    }
+
+    .contact-mini .footer-nav a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 58px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 650px) {
+    .global-nav a {
+        display: inline-block;
+        width: fit-content;
+        align-self: flex-start;
+    }
+
+    .global-nav a::after {
+        width: 100%;
+        bottom: -7px;
+    }
 }
